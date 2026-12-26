@@ -8,6 +8,9 @@ terraform {
 
 provider "aws" {
   region = var.aws_region
+  default_tags {
+    tags = local.common_tags
+  }
 }
 
 resource "aws_vpc" "myapp_vpc" {
@@ -51,7 +54,7 @@ module "nginx_server" {
 
 module "backend_servers" {
   depends_on = [module.networking]
-  for_each = { for server in local.backend_servers : server.name => server }
+  for_each   = { for server in local.backend_servers : server.name => server }
 
   source            = "./modules/webserver"
   env_prefix        = var.env_prefix

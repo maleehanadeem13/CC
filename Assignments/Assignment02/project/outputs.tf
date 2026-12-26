@@ -41,7 +41,7 @@ output "backend_servers_info" {
 
 output "configuration_guide" {
   description = "Endpoints to configure and verify in Task 5"
-  value = <<-EOT
+  value       = <<-EOT
     Nginx: https://${module.nginx_server.public_ip}/
     Use these private IPs in the upstream block:
     web-1: ${module.backend_servers["web-1"].private_ip}

@@ -1,25 +1,25 @@
 variable "aws_region" {
-  description = "aws_region value"
+  description = "AWS region for deployment"
   type        = string
 }
 
 variable "availability_zone" {
-  description = "availability_zone value"
+  description = "Availability Zone of the public subnet"
   type        = string
 }
 
 variable "ami_id" {
-  description = "ami_id value"
+  description = "Amazon Linux 2023 AMI ID"
   type        = string
 }
 
 variable "env_prefix" {
-  description = "env_prefix value"
+  description = "Prefix for resource names and tags"
   type        = string
 }
 
 variable "instance_type" {
-  description = "instance_type value"
+  description = "EC2 instance type"
   type        = string
 }
 
